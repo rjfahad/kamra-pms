@@ -7,7 +7,7 @@
     and age only, unless the country's register needs their ID. */
 
 import { useState } from "react"
-import { Camera, Check, IdCard, Loader2, ScanLine, UserRound } from "lucide-react"
+import { Camera, Check, ChevronDown, IdCard, Loader2, ScanLine, UserRound } from "lucide-react"
 import { call } from "../lib/api"
 import { serverError } from "../lib/resource"
 import { useLocale } from "../lib/money"
@@ -95,6 +95,7 @@ export default function CheckInGuests({ reservation, guest, guestName, guestPhon
   const [mainRead, setMainRead] = useState<IdRead | null>(null)
   const [shot, setShot] = useState<Shot | null>(null)
   const [changingGuest, setChangingGuest] = useState(false)
+  const [open, setOpen] = useState(false)
 
   const minor = (d: Draft) => d.age !== "" && Number(d.age) < loc.adult_age
   const noId = (d: Draft) => minor(d) && loc.minor_ids !== "all" &&
@@ -179,14 +180,23 @@ export default function CheckInGuests({ reservation, guest, guestName, guestPhon
   return (
     <section className="space-y-3">
       <NationalityList id="checkin-guest-nationalities" />
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h4 className="text-sm font-semibold text-zinc-800">
+      <button
+        type="button"
+        className="flex w-full flex-wrap items-baseline justify-between gap-2 text-left"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-800">
+          <ChevronDown className={"size-4 text-zinc-500 transition-transform " + (open ? "" : "-rotate-90")} aria-hidden />
           {t("Everyone staying ({n})", { n: total })}
-        </h4>
+        </span>
         <span className="text-xs text-zinc-500">
           {t("{adults} adults, {children} children on the booking", { adults: adults || 1, children: children || 0 })}
         </span>
-      </div>
+      </button>
+
+      {open && (<>
+
 
       {/* main guest: the details form above edits them; here the photo and scan */}
       <div className="rounded-xl border border-zinc-200 bg-white p-3">
@@ -293,6 +303,7 @@ export default function CheckInGuests({ reservation, guest, guestName, guestPhon
         {dirty && <span className="text-xs text-amber-700">{t("Not saved yet")}</span>}
       </div>
       {err && <p className="text-xs font-medium text-rose-700">{err}</p>}
+      </>)}
 
       {shot && (
         <CameraCapture
