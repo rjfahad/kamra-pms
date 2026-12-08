@@ -60,6 +60,12 @@
     "dir": "ltr"
   },
   {
+    "code": "bn",
+    "nativeLabel": "বাংলা",
+    "englishLabel": "Bengali",
+    "dir": "ltr"
+  },
+  {
     "code": "ta",
     "nativeLabel": "தமிழ்",
     "englishLabel": "Tamil",

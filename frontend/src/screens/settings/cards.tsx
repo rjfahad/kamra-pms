@@ -202,6 +202,7 @@ export const TIMEZONES = [
   "Asia/Riyadh",
   "Asia/Dubai",
   "Asia/Muscat",
+  "Indian/Maldives",
   "Asia/Kolkata",
   "Asia/Jakarta",
   "Asia/Bangkok",
