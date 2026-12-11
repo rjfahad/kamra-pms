@@ -40,6 +40,12 @@ class Room(Document):
 		from kamra.siu.units import sync_individual_siu_room_type
 		sync_individual_siu_room_type(self.name)
 
+	def on_trash(self):
+		# The individual Sellable Unit backing this room is an implementation
+		# detail; without this the link blocks the delete (ADR-001).
+		from kamra.siu.units import detach_room
+		detach_room(self.name)
+
 	def sync_connecting_room(self):
 		"""The connecting door goes both ways: link the partner back, and
 		unlink the old partner when the link changes."""

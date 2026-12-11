@@ -488,6 +488,8 @@ export interface BookingOptions {
   ota_commission?: Record<string, number>
   /** may type a night's price (Revenue Manager / Hotel Admin) */
   can_set_rate?: boolean
+  /** may enter a stay that already started (Front Desk → Back-dated stays) */
+  can_backdate?: boolean
   experiences: {
     name: string
     experience_name: string

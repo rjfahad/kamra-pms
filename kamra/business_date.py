@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, getdate, nowdate
+from frappe.utils import add_days, cint, getdate, nowdate
 
 # Who may post / save a transaction dated before the open business date.
 BACKDATE_ROLES = (
@@ -78,6 +78,23 @@ def assert_transaction_date(
 			title=_("Past date not allowed"),
 		)
 	return resolved
+
+
+def may_backdate_reservations(property: str | None) -> bool:
+	"""True when this user may start a stay in the past.
+
+	Needs both the property's Front Desk setting (allow_backdated_reservations)
+	and a backdating role - the same Finance / Hotel Admin / System Manager /
+	Administrator group that may post before the business date.
+	"""
+	if frappe.flags.get("allow_past_check_in"):
+		return True
+	if not property:
+		return False
+	from kamra.settings import get_setting
+	if not cint(get_setting(property, "allow_backdated_reservations")):
+		return False
+	return can_backdate()
 
 
 MAX_REPORT_DAYS = 92

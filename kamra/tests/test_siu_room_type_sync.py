@@ -105,3 +105,55 @@ class TestSiuRoomTypeSync(AuditTestCase):
 		self.assertTrue(name)
 		self.assertEqual(
 			frappe.db.get_value("Sellable Unit", name, "room_type"), self.rt_a)
+
+	def _drop_individual_units(self, *rooms):
+		for room in rooms:
+			for (parent,) in frappe.db.sql(
+				"SELECT parent FROM `tabSellable Unit Room` WHERE room=%s", room):
+				frappe.delete_doc("Sellable Unit", parent, ignore_permissions=True)
+
+	def _make_composite(self, *rooms):
+		return frappe.get_doc({
+			"doctype": "Sellable Unit",
+			"property": PROP_A,
+			"unit_name": "Shared " + rooms[0][-1],
+			"unit_kind": "composite",
+			"is_active": 1,
+			"room_type": self.rt_a,
+			"physical_rooms": [{"room": r} for r in rooms],
+		}).insert(ignore_permissions=True)
+
+	def test_deleting_room_deletes_its_individual_unit(self):
+		room = make_room(PROP_A, self.rt_a, "SY401")
+		parent = frappe.db.sql(
+			"SELECT parent FROM `tabSellable Unit Room` WHERE room=%s", room)
+		self.assertTrue(parent)
+
+		frappe.delete_doc("Room", room, ignore_permissions=True)
+
+		self.assertFalse(frappe.db.exists("Room", room))
+		self.assertFalse(frappe.db.exists("Sellable Unit", parent[0][0]))
+
+	def test_deleting_room_keeps_composite_with_its_other_rooms(self):
+		r1 = make_room(PROP_A, self.rt_a, "SY501")
+		r2 = make_room(PROP_A, self.rt_a, "SY502")
+		r3 = make_room(PROP_A, self.rt_a, "SY503")
+		self._drop_individual_units(r1, r2, r3)
+		unit = self._make_composite(r1, r2, r3)
+
+		frappe.delete_doc("Room", r1, ignore_permissions=True)
+
+		self.assertTrue(frappe.db.exists("Sellable Unit", unit.name))
+		unit.reload()
+		self.assertEqual([row.room for row in unit.physical_rooms], [r2, r3])
+
+	def test_deleting_room_from_two_room_composite_is_refused(self):
+		r1 = make_room(PROP_A, self.rt_a, "SY601")
+		r2 = make_room(PROP_A, self.rt_a, "SY602")
+		self._drop_individual_units(r1, r2)
+		self._make_composite(r1, r2)
+
+		with self.assertRaises(frappe.ValidationError):
+			frappe.delete_doc("Room", r1, ignore_permissions=True)
+
+		self.assertTrue(frappe.db.exists("Room", r1))

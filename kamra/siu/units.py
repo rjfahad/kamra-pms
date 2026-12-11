@@ -183,6 +183,53 @@ def _align_estate_competition(property: str):
 	)
 
 
+def detach_room(room_name: str) -> None:
+	"""Drop a Room that is being deleted from its Sellable Units (ADR-001).
+
+	An ``individual`` unit exists only to back this one physical room, so it
+	goes with the room. Composite / whole-property units only lose this room
+	from their list. A composite that would fall below two rooms is refused:
+	it can no longer be sold as a valid composite.
+	"""
+	parents = frappe.db.sql(
+		"""
+		SELECT DISTINCT parent FROM `tabSellable Unit Room`
+		WHERE room = %s
+		""",
+		room_name,
+	)
+	if not parents:
+		return
+
+	room_label = frappe.db.get_value("Room", room_name, "room_number") or room_name
+	for (parent,) in parents:
+		if not frappe.db.exists("Sellable Unit", parent):
+			continue
+		unit = frappe.get_doc("Sellable Unit", parent)
+		remaining = [r for r in unit.physical_rooms if r.room != room_name]
+
+		if unit.unit_kind == "individual":
+			if remaining:
+				unit.set("physical_rooms", remaining)
+				unit.save(ignore_permissions=True)
+			else:
+				frappe.delete_doc(
+					"Sellable Unit", unit.name, ignore_permissions=True
+				)
+			continue
+
+		if unit.unit_kind == "composite" and len(remaining) < 2:
+			frappe.throw(
+				frappe._(
+					"Room {0} is part of composite sellable unit {1}. "
+					"Remove it from that unit before deleting the room."
+				).format(room_label, unit.unit_name)
+			)
+
+		unit.set("physical_rooms", remaining)
+		unit.save(ignore_permissions=True)
+
+
 def backfill_property(property: str | None = None) -> dict:
 	"""Create SIUs for Rooms and Villa room types. Idempotent."""
 	room_filters = {"property": property} if property else {}

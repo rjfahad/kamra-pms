@@ -1,0 +1,101 @@
+"Marketing consent is changed from the guest profile, the booking page or a STOP / START reply.","মার্কেটিং সম্মতি অতিথির প্রোফাইল, বুকিং পেজ বা STOP / START উত্তরের মাধ্যমে পরিবর্তন করা হয়।"
+This guest has no phone number on file.,এই অতিথির কোনো ফোন নম্বর সংরক্ষিত নেই।
+This guest has not agreed to marketing messages.,এই অতিথি মার্কেটিং বার্তায় সম্মতি দেননি।
+You will get offers from {0} on WhatsApp. Reply STOP at any time to opt out.,আপনি WhatsApp-এ {0} থেকে অফার পাবেন। বন্ধ করতে যেকোনো সময় STOP লিখে উত্তর দিন।
+You will no longer get offers from {0}. Booking and stay messages continue. Reply START to opt in again.,আপনি আর {0} থেকে অফার পাবেন না। বুকিং ও অবস্থান সংক্রান্ত বার্তা চলতে থাকবে। আবার সম্মতি দিতে START লিখে উত্তর দিন।
+AI Provider,এআই প্রদানকারী
+"Your AI provider will act as {0}, within your role. Prices, taxes and availability stay in Kamra. Every action is recorded under your name in the Activity log.","আপনার এআই প্রদানকারী আপনার ভূমিকার মধ্যে {0} হিসেবে কাজ করবে। মূল্য, কর ও প্রাপ্যতা কামরাতেই থাকে। প্রতিটি কাজ আপনার নামে অ্যাক্টিভিটি লগে রেকর্ড হয়।"
+No such account.,এমন কোনো অ্যাকাউন্ট নেই।
+The guest owes {0} - nothing is due back to refund.,অতিথির কাছে {0} বাকি আছে - ফেরত দেওয়ার মতো কিছু নেই।
+Only {0} is due back to the guest - can't refund more than that.,অতিথিকে শুধু {0} ফেরত দিতে হবে - এর বেশি রিফান্ড করা যাবে না।
+Room type code {0} is already used at this property.,রুম টাইপ কোড {0} ইতিমধ্যে এই প্রপার্টিতে ব্যবহৃত হয়েছে।
+There are no room nights on this bill yet. A discount comes off posted nights: give it after night audit or at check-out.,এই বিলে এখনো কোনো রুম নাইট নেই। ছাড় পোস্ট করা রাত থেকে কাটা হয়: নাইট অডিটের পরে বা চেক-আউটের সময় দিন।
+Enter a discount above zero.,শূন্যের বেশি ছাড় লিখুন।
+A discount can't be more than 100%.,ছাড় ১০০%-এর বেশি হতে পারে না।
+The discount is more than the room nights on the bill ({0}).,ছাড় বিলের রুম নাইটের ({0}) চেয়ে বেশি।
+"This folio is settled - give the discount on the guest's open folio, or cancel the invoice first.","এই ফোলিও নিষ্পত্তি হয়েছে - ছাড়টি অতিথির খোলা ফোলিওতে দিন, অথবা আগে ইনভয়েস বাতিল করুন।"
+"Pick a percent or an amount, per night or for the stay.","শতাংশ বা পরিমাণ, প্রতি রাতের জন্য বা পুরো অবস্থানের জন্য বেছে নিন।"
+Promo code {0} is already on this stay.,প্রোমো কোড {0} ইতিমধ্যে এই অবস্থানে আছে।
+Discount {0}%,ছাড় {0}%
+Discount {0} per night,প্রতি রাতে ছাড় {0}
+A discount needs a reason - it goes on the record.,ছাড়ের জন্য কারণ প্রয়োজন - এটি রেকর্ডে যাবে।
+Department,বিভাগ
+Cleaning Fee,পরিষ্কারকরণ ফি
+Pet Charge,পোষা প্রাণীর চার্জ
+{0} bill(s) for this stay are not on the guest's bill yet: {1}. Post them to the room or settle them before check-out.,এই অবস্থানের {0}টি বিল এখনো অতিথির বিলে যোগ হয়নি: {1}। চেক-আউটের আগে সেগুলো রুমে পোস্ট করুন বা নিষ্পত্তি করুন।
+Bills still open,এখনো খোলা বিল
+Use Check out to check a guest out: it makes sure every bill is cleared first.,অতিথিকে চেক-আউট করতে Check out ব্যবহার করুন: এটি আগে নিশ্চিত করে যে প্রতিটি বিল নিষ্পত্তি হয়েছে।
+Check out,চেক-আউট
+A price cannot be below zero.,মূল্য শূন্যের নিচে হতে পারে না।
+{0} has no buying unit.,{0}-এর কোনো ক্রয় একক নেই।
+A buying unit must hold more than zero {0}.,একটি ক্রয় এককে শূন্যের বেশি {0} থাকতে হবে।
+The buying unit of {0} changed. Close the window and open it again.,{0}-এর ক্রয় একক পরিবর্তিত হয়েছে। জানালা বন্ধ করে আবার খুলুন।
+The unit of {0} changed. Close the window and open it again.,{0}-এর একক পরিবর্তিত হয়েছে। জানালা বন্ধ করে আবার খুলুন।
+Give a buying unit both a name and how many {0} it holds.,ক্রয় একককে একটি নাম এবং এতে কত {0} আছে উভয়ই দিন।
+"{0} already has stock history or is on a recipe, so its unit stays {1}.","{0}-এর ইতিমধ্যে স্টক ইতিহাস আছে বা এটি কোনো রেসিপিতে আছে, তাই এর একক {1} থাকবে।"
+Pick a date and time.,তারিখ ও সময় বেছে নিন।
+A stock entry cannot be dated in the future.,স্টক এন্ট্রির তারিখ ভবিষ্যতে হতে পারে না।
+A reason is required to cancel.,বাতিল করতে কারণ প্রয়োজন।
+Stock entry not found.,স্টক এন্ট্রি পাওয়া যায়নি।
+This entry is already cancelled.,এই এন্ট্রি ইতিমধ্যে বাতিল হয়েছে।
+{0} tracks its own stock: its recipe is that one item. Stop tracking to change it.,{0} নিজের স্টক ট্র্যাক করে: এর রেসিপি ওই একটি আইটেম। পরিবর্তন করতে ট্র্যাকিং বন্ধ করুন।
+{0} has a recipe. Delete the recipe first.,{0}-এর একটি রেসিপি আছে। আগে রেসিপিটি মুছুন।
+{0} already tracks its own stock.,{0} ইতিমধ্যে নিজের স্টক ট্র্যাক করে।
+An ingredient called {0} already exists. Pick it instead.,{0} নামে একটি উপাদান ইতিমধ্যে আছে। পরিবর্তে সেটি বেছে নিন।
+Tracking stock also needs the right to manage stock.,স্টক ট্র্যাক করতে স্টক পরিচালনার অধিকারও প্রয়োজন।
+Approved by,অনুমোদনকারী
+Refunded,রিফান্ড হয়েছে
+"Payment details are set by the till, not by editing the bill.","পেমেন্টের বিবরণ ক্যাশ রেজিস্টার ঠিক করে, বিল সম্পাদনা করে নয়।"
+"Refunds are made at the till, and are never edited or deleted.","রিফান্ড ক্যাশ রেজিস্টারে করা হয়, এবং কখনো সম্পাদনা বা মুছে ফেলা হয় না।"
+"This bill has a refund, so its payment mode can't change.","এই বিলে রিফান্ড আছে, তাই এর পেমেন্ট মাধ্যম পরিবর্তন করা যাবে না।"
+Correct this on the room's bill at the desk.,এটি ডেস্কে রুমের বিলে ঠিক করুন।
+Only a bill paid at the outlet can be refunded.,শুধু আউটলেটে পরিশোধিত বিল রিফান্ড করা যায়।
+"This bill has no payment record, so it can't be refunded here.","এই বিলের কোনো পেমেন্ট রেকর্ড নেই, তাই এখানে রিফান্ড করা যাবে না।"
+Nothing is left to refund on this bill.,এই বিলে রিফান্ড করার মতো কিছু বাকি নেই।
+The amount must be above zero.,পরিমাণ শূন্যের বেশি হতে হবে।
+You can refund up to {0}.,আপনি সর্বোচ্চ {0} রিফান্ড করতে পারেন।
+That line is not on this bill.,ওই লাইনটি এই বিলে নেই।
+Pick at least one item.,কমপক্ষে একটি আইটেম বেছে নিন।
+Only {0} of {1} left to refund.,রিফান্ডের জন্য {1}-এর মধ্যে শুধু {0} বাকি।
+"Refund the whole bill, chosen items, or an amount.","পুরো বিল, নির্বাচিত আইটেম বা একটি পরিমাণ রিফান্ড করুন।"
+{0} can't go back to stock.,{0} স্টকে ফেরত যেতে পারে না।
+Pick a refund reason.,রিফান্ডের কারণ বেছে নিন।
+Say why in the note.,নোটে কারণ লিখুন।
+An AI agent can never refund.,এআই এজেন্ট কখনো রিফান্ড করতে পারে না।
+Try again from the refund window.,রিফান্ড জানালা থেকে আবার চেষ্টা করুন।
+Money goes back as {0}.,টাকা {0} হিসেবে ফেরত যাবে।
+The amount to give back has changed: it is now {0}. Check it and refund again.,ফেরত দেওয়ার পরিমাণ পরিবর্তিত হয়েছে: এখন {0}। যাচাই করে আবার রিফান্ড করুন।
+This attempt already refunded {0}. Close the window to see it.,এই প্রচেষ্টায় ইতিমধ্যে {0} রিফান্ড হয়েছে। দেখতে জানালা বন্ধ করুন।
+"{0} already has stock history, so ""Made here"" stays as it is.","{0}-এর ইতিমধ্যে স্টক ইতিহাস আছে, তাই ""এখানে তৈরি"" আগের মতোই থাকবে।"
+"Say how much one batch makes, above zero.","এক ব্যাচে কত তৈরি হয় বলুন, শূন্যের বেশি।"
+Something made here needs at least one ingredient in its recipe.,এখানে তৈরি কোনো কিছুর রেসিপিতে কমপক্ষে একটি উপাদান প্রয়োজন।
+"{0} is used to make {1}, so it cannot be made here itself.","{0} দিয়ে {1} তৈরি হয়, তাই এটি নিজে এখানে তৈরি হতে পারে না।"
+{0} cannot be made from itself.,{0} নিজে থেকে তৈরি হতে পারে না।
+{0} is made here too. Use only bought ingredients.,{0}-ও এখানে তৈরি হয়। শুধু কেনা উপাদান ব্যবহার করুন।
+{0} recipe(s) use this ingredient. Deactivate it instead.,{0}টি রেসিপি এই উপাদান ব্যবহার করে। পরিবর্তে এটি নিষ্ক্রিয় করুন।
+{0} (in {1}),{0} ({1}-এ)
+"{0} is made here. Record it with Produce, not as a delivery.","{0} এখানে তৈরি হয়। এটি ডেলিভারি হিসেবে নয়, Produce দিয়ে রেকর্ড করুন।"
+"Say how much was made, above zero.","কত তৈরি হয়েছে বলুন, শূন্যের বেশি।"
+{0} is not made here.,{0} এখানে তৈরি হয় না।
+The recipe of {0} just changed. Try again.,{0}-এর রেসিপি এইমাত্র পরিবর্তিত হয়েছে। আবার চেষ্টা করুন।
+{0} is made here itself. Take it out of the recipe of {1}.,{0} নিজেই এখানে তৈরি হয়। এটি {1}-এর রেসিপি থেকে বাদ দিন।
+That is too little to take anything from stock.,স্টক থেকে কিছু নেওয়ার জন্য এটি খুব কম।
+"Only deliveries, stock takes, wastage and production batches can be cancelled.","শুধু ডেলিভারি, স্টক গণনা, অপচয় ও উৎপাদন ব্যাচ বাতিল করা যায়।"
+A stock entry cannot be dated before {0}.,স্টক এন্ট্রির তারিখ {0}-এর আগে হতে পারে না।
+Room {0} is not in this hotel.,রুম {0} এই হোটেলে নেই।
+A ticket can only be linked to one in the same hotel.,একটি টিকিট শুধু একই হোটেলের টিকিটের সাথে সংযুক্ত করা যায়।
+This hotel does not sell day-use stays. Book at least one night.,এই হোটেল ডে-ইউজ অবস্থান বিক্রি করে না। কমপক্ষে এক রাত বুক করুন।
+Menu prices cannot include tax or the levy while this property's e-invoicing is on: the e-invoice adds the tax on top of each line.,এই প্রপার্টির ই-ইনভয়েসিং চালু থাকলে মেনুর মূল্যে কর বা লেভি অন্তর্ভুক্ত থাকতে পারে না: ই-ইনভয়েস প্রতিটি লাইনের উপরে কর যোগ করে।
+Your stay at {0} is confirmed,{0}-এ আপনার অবস্থান নিশ্চিত হয়েছে
+Your booking request at {0},{0}-এ আপনার বুকিং অনুরোধ
+"Hello {guest}, please pay the deposit of {cur} {amount} to secure your booking {ref} at {property} ({checkin} → {checkout}): {url}","হ্যালো {guest}, {property}-এ ({checkin} → {checkout}) আপনার বুকিং {ref} নিশ্চিত করতে {cur} {amount} ডিপোজিট পরিশোধ করুন: {url}"
+"Good news, {0}: {1} accepted your booking request for {2} to {3}. Reference {4}.","সুখবর, {0}: {1} আপনার {2} থেকে {3} পর্যন্ত বুকিং অনুরোধ গ্রহণ করেছে। রেফারেন্স {4}।"
+"Sorry, {0}: {1} can't accept your booking request for {2} to {3}. Reason: {4}. Reference {5}.","দুঃখিত, {0}: {1} আপনার {2} থেকে {3} পর্যন্ত বুকিং অনুরোধ গ্রহণ করতে পারেনি। কারণ: {4}। রেফারেন্স {5}।"
+A deposit is taken before arrival - this booking is {0}. Take in-house payments on the folio.,আগমনের আগে ডিপোজিট নেওয়া হয় - এই বুকিং {0}। হোটেলের ভেতরের পেমেন্ট ফোলিওতে নিন।
+Collect {0} before departure.,প্রস্থানের আগে {0} আদায় করুন।
+Refund {0} before departure.,প্রস্থানের আগে {0} রিফান্ড করুন।
+Balances are clear: ready to check out.,ব্যালেন্স পরিষ্কার: চেক-আউটের জন্য প্রস্তুত।
+Check-out cannot be before check-in.,চেক-আউট চেক-ইনের আগে হতে পারে না।
+Check-in date is in the past,চেক-ইনের তারিখ অতীতে
+Only a checked-in stay can have its check-in reversed.,শুধু চেক-ইন করা অবস্থানের চেক-ইন ফিরিয়ে নেওয়া যায়।
+"Welcome, please let us know if you need anything.","স্বাগতম, কিছু প্রয়োজন হলে আমাদের জানান।"

@@ -215,6 +215,14 @@ MODULES: tuple[Module, ...] = (
 				       "room type only, and the room is chosen at check-in. Walk-ins keep their room. "
 				       "Availability still counts the stay against the room type."),
 			)),
+			Section("backdating", "Back-dated stays",
+			        "Catching up a stay that already started (a walk-in the desk is entering late).", (
+				S("allow_backdated_reservations", "Let admins back-date reservations and walk-ins", "check", 0,
+				  hint="Off: a new reservation or walk-in can only start today or later. On: Finance, "
+				       "Hotel Admin and administrators can enter a stay that already started, with no "
+				       "limit on how far back. The stay is recorded as Checked In and the activity log "
+				       "shows who entered it."),
+			)),
 			Section("holds", "Holds & selling", "", (
 				S("hold_minutes", "Hold unconfirmed bookings for", "number", 120, P, min=5, max=10080, unit="min"),
 				S("sell_message", "Sell message", "textarea", store=P,

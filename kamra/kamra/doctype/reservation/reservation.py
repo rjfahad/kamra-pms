@@ -4,7 +4,8 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_days, cint, date_diff, flt, formatdate, getdate, now_datetime, today
+from frappe.utils import (add_days, add_to_date, cint, date_diff, flt, formatdate,
+                          getdate, get_datetime, now_datetime, today)
 
 
 class InventoryRefused(frappe.ValidationError):
@@ -608,9 +609,15 @@ class Reservation(Document):
 		- Cancelled / No Show are exempt (not inventoriable).
 		- Walk-in catch-up, seeding, and imports set flags.allow_past_check_in
 		  (or ignore_validate on history import).
+		- Front Desk → Back-dated stays lets Finance / Hotel Admin enter one
+		  deliberately (may_backdate_reservations).
 		"""
 		if self.flags.get("allow_past_check_in"):
 			return
+		if self.property:
+			from kamra.business_date import may_backdate_reservations
+			if may_backdate_reservations(self.property):
+				return
 		if self.status in ("Cancelled", "No Show"):
 			return
 		if date_diff(today(), self.check_in_date) <= 0:
@@ -1613,6 +1620,16 @@ class Reservation(Document):
 	def handle_check_in(self):
 		rooms = self._occupied_rooms()
 		at = now_datetime()
+		# a past-dated arrival entered later keeps the moment it was planned
+		# for, not the moment the desk typed it in (Front Desk → Back-dated
+		# stays). A same-day or future arrival is checked in as now.
+		planned = self.get("planned_check_in_time")
+		if planned and str(getdate(self.check_in_date)) < str(getdate(today())):
+			from kamra.business_date import may_backdate_reservations
+			if may_backdate_reservations(self.property):
+				h, m = (str(planned).split(":") + ["0"])[:2]
+				at = add_to_date(get_datetime(self.check_in_date),
+				                 hours=int(h), minutes=int(m or 0))
 		self.db_set({"actual_check_in": at, "checked_in_at": at,
 		             "checked_in_by": frappe.session.user},
 		            update_modified=False)

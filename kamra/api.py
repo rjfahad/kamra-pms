@@ -10,7 +10,8 @@ from contextlib import contextmanager
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, cint, flt, formatdate, get_datetime, getdate, now_datetime, nowdate
+from frappe.utils import (add_days, add_to_date, cint, flt, formatdate, get_datetime,
+                          getdate, now_datetime, nowdate)
 
 from kamra.authz import act_as, assert_property_access, require_it_admin, require_perm, require_roles
 from kamra.day_use import hhmm
@@ -5307,7 +5308,8 @@ def check_in(reservation: str, room: str | None = None,
 @frappe.whitelist(methods=["POST"])
 @require_perm("Reservation", "handle_stays")
 def walk_in(property: str, room_type: str, room: str, check_out_date: str,
-            guest_name: str, phone: str | None = None,
+            guest_name: str, check_in_date: str | None = None,
+            phone: str | None = None,
             guest: str | None = None, adults: int = 2, children: int = 0,
             meal_plan: str | None = None, voucher_code: str | None = None,
             company: str | None = None, id_type: str | None = None,
@@ -5345,9 +5347,11 @@ def walk_in(property: str, room_type: str, room: str, check_out_date: str,
 	It is the same writers chained (create_booking → check_in →
 	add_folio_payment), inside one request, so it is all-or-nothing: a
 	refused PIN or a room that just sold rolls the booking back too.
-	Arrival is always today (calendar, like every new booking - a lagging
+	Arrival defaults to today (calendar, like every new booking - a lagging
 	night audit must not turn walk-ins away); a future stay is a normal
-	booking, not a walk-in.
+	booking, not a walk-in. A past check_in_date is only accepted when
+	may_backdate_reservations allows it (Front Desk → Back-dated stays plus
+	a Finance / Hotel Admin user), for catching up a stay entered late.
 
 	An OTA guest who books and arrives the same day is a walk-in booked
 	via that site: booked_via / ota_ref / ota_total / ota_commission_pct
@@ -5367,10 +5371,18 @@ def walk_in(property: str, room_type: str, room: str, check_out_date: str,
 		frappe.throw(_("Pick a payment mode: {0}.").format(", ".join(modes)))
 	validate_id_type(property, id_type)
 
-	check_in_date = nowdate()
-	# a same-day check-out is a day-use walk-in (hourly), never the past
+	today_ = nowdate()
+	check_in_date = str(check_in_date or today_)
+	if getdate(check_in_date) > getdate(today_):
+		frappe.throw(_("A walk-in arrives today or earlier."))
+	if getdate(check_in_date) < getdate(today_):
+		from kamra.business_date import may_backdate_reservations
+		if not may_backdate_reservations(property):
+			frappe.throw(_("A back-dated walk-in needs Front Desk → Back-dated stays "
+			               "turned on and a Finance or Hotel Admin user."))
+	# a same-day check-out is a day-use walk-in (hourly); checkout after arrival
 	if str(check_out_date) < check_in_date:
-		frappe.throw(_("Check-out must be today (day use) or later ({0}).")
+		frappe.throw(_("Check-out must be on or after the arrival date ({0}).")
 		             .format(check_in_date))
 
 	r = frappe.db.get_value("Room", room, ["property", "room_type"],
@@ -5451,6 +5463,18 @@ def walk_in(property: str, room_type: str, room: str, check_out_date: str,
 
 	check_in(reservation, room)
 	folio = frappe.db.get_value("Folio", folio_filter)
+
+	# a catch-up walk-in keeps the moment the guest actually arrived, not
+	# the moment the desk typed it in
+	if check_in_time or getdate(check_in_date) < getdate(nowdate()):
+		from kamra.settings import get_setting
+		raw = check_in_time or get_setting(property, "checkin_time") or "14:00"
+		h, m = (str(raw).split(":") + ["0"])[:2]
+		at = add_to_date(get_datetime(check_in_date), hours=int(h), minutes=int(m or 0))
+		frappe.db.set_value("Reservation", reservation, {
+			"actual_check_in": at, "checked_in_at": at}, update_modified=False)
+		for occ in frappe.get_all("Stay Occupant", filters={"parent": reservation}, pluck="name"):
+			frappe.db.set_value("Stay Occupant", occ, "arrived_at", at, update_modified=False)
 
 	if amount:
 		add_folio_payment(folio, payment_mode, amount,
@@ -7840,6 +7864,7 @@ def set_late_arrival(reservation: str, late_arrival: int = 1,
 @require_perm("Rate Plan", "quote")
 def booking_options(property: str):
 	"""Everything the booking form needs to render its dropdowns."""
+	from kamra.business_date import may_backdate_reservations
 	from kamra.channel_manager import channel_commission_pcts
 	from kamra.pricing import offered_extras
 	return {
@@ -7880,6 +7905,8 @@ def booking_options(property: str):
 		"ota_commission": channel_commission_pcts(),
 		# who may type a night's price on the booking screen (night_prices)
 		"can_set_rate": _can_set_rate(),
+		# who may enter a stay that already started (Front Desk → Back-dated stays)
+		"can_backdate": may_backdate_reservations(property),
 	}
 
 

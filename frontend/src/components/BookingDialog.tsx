@@ -413,9 +413,13 @@ export function BookingDialog(props: {
       ? options?.rate_plans.find((rp) => rp.name === quote.rate_plan) ?? null
       : null
 
-  // a new booking cannot start in the past - the input's `min` is advisory
-  // only (typed and pasted values bypass it), so gate the submit too
-  const pastCheckIn = !!form.check_in_date && form.check_in_date < todayLocal()
+  // a new booking cannot start in the past unless the property lets an
+  // admin back-date stays (Front Desk → Back-dated stays). The input's
+  // `min` is advisory only (typed and pasted values bypass it), so the
+  // submit is gated too.
+  const canBackdate = !!options?.can_backdate
+  const pastCheckIn =
+    !canBackdate && !!form.check_in_date && form.check_in_date < todayLocal()
 
   // a date typed key by key is empty, or a year like 0002, until the year is
   // complete: leave check-out empty and hold quotes and submit until then
@@ -858,6 +862,7 @@ export function BookingDialog(props: {
         property: getCurrentProperty(),
         room_type: form.room_type,
         room: walk.room,
+        check_in_date: form.check_in_date,
         check_out_date: checkOut,
         guest_name: form.guest_name,
         phone: form.phone || undefined,
@@ -883,6 +888,7 @@ export function BookingDialog(props: {
         ...(amount > 0 && isCard(walk.pay_mode) && walk.pay_network ? { payment_card_network: walk.pay_network, ...(walk.pay_last4 ? { payment_card_last4: walk.pay_last4 } : {}) } : {}),
         idempotency_key: walkInKey,
         ...slotArgs,
+        ...(canBackdate && !dayUse && stayIn ? { check_in_time: stayIn } : {}),
         blacklist_override_reason: blacklistOverride,
         ...viaArgs,
         ...nightPricesParam,
@@ -1566,11 +1572,11 @@ export function BookingDialog(props: {
                   <Field label={t("Check-in")}>
                     <input
                       type="date"
-                      className={inputCls + (walkIn ? " bg-zinc-50 text-zinc-500" : "")}
-                      min={todayLocal()}
+                      className={inputCls + (walkIn && !canBackdate ? " bg-zinc-50 text-zinc-500" : "")}
+                      min={canBackdate ? undefined : todayLocal()}
                       value={form.check_in_date}
-                      readOnly={walkIn}
-                      title={(walkIn ? t("A walk-in arrives today") : undefined)}
+                      readOnly={walkIn && !canBackdate}
+                      title={(walkIn && !canBackdate ? t("A walk-in arrives today") : undefined)}
                       onChange={(e) => {
                         setOutDraft(null)
                         set("check_in_date", e.target.value)
@@ -1582,6 +1588,16 @@ export function BookingDialog(props: {
                       </p>
                     )}
                   </Field>
+                  {walkIn && canBackdate && !dayUse && (
+                    <Field label={t("Arrival time")}>
+                      <TimeSelect
+                        aria-label={t("Arrival time")}
+                        className={inputCls}
+                        value={stayIn}
+                        onChange={(v) => setStayTimes((x) => ({ ...x, from: v }))}
+                      />
+                    </Field>
+                  )}
                   {dayUse ? (
                     /* Two time inputs need two columns - a single cell overflows
                        into Adults and looks like a double text box. */
